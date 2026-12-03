@@ -7,9 +7,12 @@ import Editor from '../helper/Editor';
 
 import simpleXML from './empty-literal-expression.dmn';
 import bkmXML from './bkm-literal-expression.dmn';
+import boxedContextXML from './features/boxed-context/boxed-context.dmn';
 
 
 const singleStart = window.__env__ && window.__env__.SINGLE_START === 'editor';
+const singleStartContext = window.__env__ &&
+  window.__env__.SINGLE_START === 'editor-context';
 
 
 describe('Editor', function() {
@@ -39,12 +42,31 @@ describe('Editor', function() {
   });
 
 
+  (singleStartContext ? it.only : it)('should import boxed context', function() {
+    return createEditor(boxedContextXML);
+  });
+
+
   describe('accessibility', function() {
 
     it('should report no issues', async function() {
 
       // given
       await createEditor(bkmXML);
+
+      // when
+      const results = await axe.run(testContainer);
+
+      // then
+      expect(results.passes).to.be.not.empty;
+      expect(results.violations).to.be.empty;
+    });
+
+
+    it('should report no issues for boxed context', async function() {
+
+      // given
+      await createEditor(boxedContextXML);
 
       // when
       const results = await axe.run(testContainer);
