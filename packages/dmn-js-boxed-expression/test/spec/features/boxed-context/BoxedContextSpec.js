@@ -104,16 +104,23 @@ describe('BoxedContext', function() {
 
     it('should detect name of other entry', inject(function(boxedContext) {
 
+      // when
+      const isDuplicate = boxedContext.isDuplicateName(context, temperatureEntry, ' nested ');
+
       // then
-      expect(boxedContext.isDuplicateName(context, temperatureEntry, ' nested ')).to.be.true;
+      expect(isDuplicate).to.be.true;
     }));
 
 
     it('should accept own and empty name', inject(function(boxedContext) {
 
+      // when
+      const isOwnDuplicate = boxedContext.isDuplicateName(context, temperatureEntry, 'temperature');
+      const isEmptyDuplicate = boxedContext.isDuplicateName(context, temperatureEntry, '');
+
       // then
-      expect(boxedContext.isDuplicateName(context, temperatureEntry, 'temperature')).to.be.false;
-      expect(boxedContext.isDuplicateName(context, temperatureEntry, '')).to.be.false;
+      expect(isOwnDuplicate).to.be.false;
+      expect(isEmptyDuplicate).to.be.false;
     }));
 
   });

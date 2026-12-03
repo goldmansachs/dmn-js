@@ -38,9 +38,10 @@ describe('ElementLogic', function() {
 
       it('should render nothing', inject(function(renderer) {
 
-        // then
+        // when
         const container = renderer.getContainer();
 
+        // then
         expect(getSelector(container)).not.to.exist;
         expect(getUnsupported(container)).not.to.exist;
       }));
@@ -55,9 +56,10 @@ describe('ElementLogic', function() {
 
       it('should render message', inject(function(renderer) {
 
-        // then
+        // when
         const unsupported = getUnsupported(renderer.getContainer());
 
+        // then
         expect(unsupported).to.exist;
         expect(unsupported.textContent).to.eql(
           'Expression of type dmn:List is not supported.'
@@ -111,7 +113,7 @@ describe('ElementLogic', function() {
         // given
         const inputData = dmnFactory.create('dmn:InputData');
 
-        // then
+        // when / then
         expect(() => {
           elementLogic.setLogic(inputData, dmnFactory.create('dmn:LiteralExpression'));
         }).to.throw('cannot set logic on <dmn:InputData>');

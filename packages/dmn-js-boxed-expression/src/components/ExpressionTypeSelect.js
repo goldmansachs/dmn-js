@@ -6,6 +6,13 @@ const LABELS = {
   'dmn:FunctionDefinition': 'Function definition'
 };
 
+/**
+ * Lets the user pick the type of expression to create.
+ *
+ * @example
+ *
+ * <ExpressionTypeSelect types={ [ 'dmn:LiteralExpression' ] } onChange={ create } />
+ */
 export function ExpressionTypeSelect({ className, types, onChange }, { injector }) {
   const translate = injector.get('translate');
 

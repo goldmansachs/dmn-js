@@ -83,8 +83,7 @@ export default class BoxedContextEditor extends BoxedContext {
   }
 
   /**
-   * Set the entry being dragged. Entries can only be dropped within
-   * their own context.
+   * Set the entry being dragged.
    *
    * @param {ModdleElement|null} entry
    */

@@ -11,8 +11,6 @@ import boxedContextXML from './features/boxed-context/boxed-context.dmn';
 
 
 const singleStart = window.__env__ && window.__env__.SINGLE_START === 'editor';
-const singleStartContext = window.__env__ &&
-  window.__env__.SINGLE_START === 'editor-context';
 
 
 describe('Editor', function() {
@@ -42,7 +40,7 @@ describe('Editor', function() {
   });
 
 
-  (singleStartContext ? it.only : it)('should import boxed context', function() {
+  it('should import boxed context', function() {
     return createEditor(boxedContextXML);
   });
 
