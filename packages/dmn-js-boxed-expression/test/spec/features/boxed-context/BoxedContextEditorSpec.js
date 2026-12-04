@@ -342,6 +342,23 @@ describe('BoxedContextEditor', function() {
     }));
 
 
+    it('should resolve pending type of new entry', inject(function(boxedContext) {
+
+      // given
+      boxedContext.addEntry(context);
+
+      const entry = boxedContext.getEntries(context)[2];
+      const value = boxedContext.getValue(entry);
+
+      // when
+      boxedContext.changeType(entry, 'dmn:LiteralExpression');
+
+      // then
+      expect(boxedContext.isTypePending(entry)).to.be.false;
+      expect(boxedContext.getValue(entry)).to.equal(value);
+    }));
+
+
     it('should undo', inject(function(boxedContext, commandStack) {
 
       // given
@@ -608,6 +625,24 @@ describe('BoxedContextEditor', function() {
         // then
         expect(boxedContext.getValue(nestedEntry).$type).to.eql('dmn:LiteralExpression');
         expect(getNestedRow(renderer).querySelector('.literal-expression')).to.exist;
+      }));
+
+
+      it('should keep type of new entry', inject(function(renderer, boxedContext) {
+
+        // given
+        boxedContext.addEntry(context);
+
+        openEntryMenu(getLastRow(renderer));
+
+        // when
+        triggerClick(getMenuEntries(renderer, 'context-menu-entry-change-type')[0]);
+
+        // then
+        const row = getLastRow(renderer);
+
+        expect(getTypeSelect(row)).not.to.exist;
+        expect(row.querySelector('.literal-expression')).to.exist;
       }));
 
 

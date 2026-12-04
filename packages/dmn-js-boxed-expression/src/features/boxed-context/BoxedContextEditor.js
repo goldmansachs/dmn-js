@@ -135,14 +135,12 @@ export default class BoxedContextEditor extends BoxedContext {
   changeType(entry, type) {
     const value = this.getValue(entry);
 
-    if (value && value.$type === type) {
-      this._typePending.delete(entry);
-
+    if (value && value.$type === type && !this.isTypePending(entry)) {
       return;
     }
 
     this._modeling.updateProperties(entry, {
-      value: this._dmnFactory.create(type)
+      value: value && value.$type === type ? value : this._dmnFactory.create(type)
     });
   }
 
