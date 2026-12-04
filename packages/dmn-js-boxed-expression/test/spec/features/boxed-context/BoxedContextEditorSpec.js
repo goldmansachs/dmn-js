@@ -7,6 +7,7 @@ import {
   triggerChangeEvent,
   triggerClick,
   triggerInputEvent,
+  triggerKeyEvent,
   triggerMouseEvent
 } from 'dmn-js-shared/test/util/EventUtil';
 
@@ -702,6 +703,23 @@ describe('BoxedContextEditor', function() {
 
         expect(getTypeSelect(row)).not.to.exist;
         expect(row.querySelector('.literal-expression')).to.exist;
+      }));
+
+
+      it('should trigger entry with keyboard', inject(function(renderer, boxedContext) {
+
+        // given
+        openEntryMenu(getRows(renderer)[0]);
+
+        const menu = renderer.getContainer().querySelector('.context-menu [role="menu"]');
+
+        // when
+        // first entry, "Change to literal expression", is disabled
+        triggerKeyEvent(menu, 'keydown', { key: 'ArrowDown' });
+        triggerKeyEvent(menu, 'keydown', { key: 'Enter' });
+
+        // then
+        expect(boxedContext.getValue(temperatureEntry).$type).to.eql('dmn:Context');
       }));
 
 

@@ -62,7 +62,8 @@
   white-space: nowrap;
 }
 
-.dmn-boxed-expression-container .context-menu-group .context-menu-group-entry:hover {
+.dmn-boxed-expression-container .context-menu-group .context-menu-group-entry:hover,
+.dmn-boxed-expression-container .context-menu-group .context-menu-group-entry.focused {
   background-color: var(--context-menu-group-entry-hover-background-color);
 }
 

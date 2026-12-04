@@ -1,4 +1,5 @@
 import ContextMenuModule from 'table-js/lib/features/context-menu';
+import ContextMenuKeyboardModule from 'dmn-js-shared/lib/features/context-menu-keyboard';
 import DebounceInputModule from 'dmn-js-shared/lib/features/debounce-input';
 
 import BoxedContextEditor from './BoxedContextEditor';
@@ -17,7 +18,7 @@ export default {
     'entryEditorComponent',
     'entryMenuComponent'
   ],
-  __depends__: [ ContextMenuModule, DebounceInputModule ],
+  __depends__: [ ContextMenuModule, ContextMenuKeyboardModule, DebounceInputModule ],
   boxedContext: [ 'type', BoxedContextEditor ],
   boxedContextComponent: [ 'type', BoxedContextEditorComponentProvider ],
   boxedContextVariableProvider: [ 'type', BoxedContextVariableProvider ],
