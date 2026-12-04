@@ -658,6 +658,36 @@ describe('BoxedContextEditor', function() {
       }));
 
 
+      it('should open from expression', inject(function(renderer, boxedContext) {
+
+        // given
+        // context menu key pressed in the expression editor
+        triggerMouseEvent(getExpression(getRows(renderer)[0]), 'contextmenu');
+
+        // when
+        triggerClick(getMenuEntries(renderer, 'context-menu-entry-remove-entry')[0]);
+
+        // then
+        expect(boxedContext.getEntries(context)).to.eql([ nestedEntry ]);
+      }));
+
+
+      it('should open for entry of nested context', inject(function(renderer, boxedContext) {
+
+        // given
+        const nestedRow = getRows(renderer, getNestedTable(renderer))[0];
+
+        triggerMouseEvent(getExpression(nestedRow), 'contextmenu');
+
+        // when
+        triggerClick(getMenuEntries(renderer, 'context-menu-entry-remove-entry')[0]);
+
+        // then
+        expect(boxedContext.getEntries(nestedContext)).to.have.lengthOf(1);
+        expect(boxedContext.getEntries(context)).to.have.lengthOf(2);
+      }));
+
+
       it('should offer to change type', inject(function(renderer) {
 
         // when
@@ -1025,6 +1055,10 @@ function getNestedTable(renderer) {
 
 function getNameCell(row) {
   return row.querySelector(':scope > .boxed-context-entry-name');
+}
+
+function getExpression(row) {
+  return row.querySelector(':scope > .boxed-context-entry-value .literal-expression');
 }
 
 function getEntryEditor(renderer) {

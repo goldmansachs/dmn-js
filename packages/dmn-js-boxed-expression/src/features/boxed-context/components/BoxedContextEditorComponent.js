@@ -36,6 +36,10 @@ class _BoxedContextEditorComponent extends Component {
   }
 
   openResultMenu = event => {
+    if (event.defaultPrevented) {
+      return;
+    }
+
     event.preventDefault();
 
     this._contextMenu.open({ x: event.pageX, y: event.pageY }, {
@@ -184,8 +188,9 @@ class _BoxedContextEditorComponent extends Component {
                 // the result entry is created, and serialized, once implemented
                 <tr
                   className={ getRowClassName([ 'boxed-context-result' ], getDropPosition(entries.length)) }
+                  onContextMenu={ this.openResultMenu }
                 >
-                  <td className="boxed-context-entry-name" onContextMenu={ this.openResultMenu }>
+                  <td className="boxed-context-entry-name">
                     <AddEntryButton context={ expression } />
                     <div className="boxed-context-entry-name-content">
                       <ResultLabel />
@@ -236,7 +241,15 @@ class _ContextEntry extends Component {
     });
   };
 
+  // opens from anywhere in the row, as the decision table context menu opens
+  // from any cell; keyboard users trigger it from within the expression editor
   openEntryMenu = event => {
+
+    // handled by the row of a nested context already
+    if (event.defaultPrevented) {
+      return;
+    }
+
     event.preventDefault();
 
     const { entry, context } = this.props;
@@ -299,11 +312,11 @@ class _ContextEntry extends Component {
           isResult ? 'boxed-context-result' : '',
           dragging ? 'dragged' : ''
         ], dropPosition) }
+        onContextMenu={ this.openEntryMenu }
       >
         <td
           className="boxed-context-entry-name"
           onDblClick={ isNamed ? this.openEntryEditor : undefined }
-          onContextMenu={ this.openEntryMenu }
         >
           { isResult && <AddEntryButton context={ context } /> }
           {
