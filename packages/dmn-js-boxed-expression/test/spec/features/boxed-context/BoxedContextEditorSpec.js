@@ -1,4 +1,5 @@
 import { expect } from 'chai';
+import * as sinon from 'sinon';
 
 import { bootstrapModeler, inject } from 'test/helper';
 
@@ -518,6 +519,27 @@ describe('BoxedContextEditor', function() {
       // then
       expect(boxedContext.getType(temperatureEntry)).to.eql('boolean');
     }));
+
+
+    it('should update variables of subsequent entries on rename', inject(
+      function(boxedContext, variableResolver) {
+
+        // given
+        const getVariables = sinon.spy(variableResolver, 'getVariables');
+
+        // when
+        boxedContext.updateName(temperatureEntry, 'humidity');
+
+        // then
+        // the nested context re-renders with the renamed entry
+        const nestedValue = nestedContext.get('contextEntry')[0].get('value');
+
+        const call = getVariables.getCalls().find(call => call.args[0] === nestedValue);
+
+        expect(call).to.exist;
+        expect(call.returnValue.map(variable => variable.name)).to.include('humidity');
+      }
+    ));
 
 
     it('should render result as last row', inject(function(renderer) {

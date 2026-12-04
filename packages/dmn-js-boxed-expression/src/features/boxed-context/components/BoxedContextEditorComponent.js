@@ -203,9 +203,13 @@ class _BoxedContextEditorComponent extends Component {
   }
 }
 
+// entry names and types are variables of subsequent and nested entries
 const BoxedContextEditorComponent = withChangeSupport(
   _BoxedContextEditorComponent,
-  props => [ props.expression ]
+  ({ expression }) => [
+    expression,
+    ...expression.get('contextEntry').map(entry => entry.get('variable'))
+  ].filter(Boolean)
 );
 
 class _ContextEntry extends Component {
