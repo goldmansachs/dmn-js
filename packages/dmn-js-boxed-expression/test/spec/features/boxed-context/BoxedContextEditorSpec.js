@@ -404,16 +404,53 @@ describe('BoxedContextEditor', function() {
       function(boxedContext, variableResolver) {
 
         // given
+        boxedContext.removeEntry(nestedContext, boxedContext.getResultEntry(nestedContext));
         boxedContext.addResult(context);
 
-        const resultValue = boxedContext.getValue(boxedContext.getResultEntry(context));
-
         // when
-        const nested = variableResolver.getVariables(resultValue)
-          .find(variable => variable.name === 'nested');
+        const nested = getResultVariable(boxedContext, variableResolver, context, 'nested');
 
         // then
         expect(nested.entries.map(entry => entry.name)).to.eql([ 'inner' ]);
+      }
+    ));
+
+
+    it('should NOT provide entries of nested context with result', inject(
+      function(boxedContext, variableResolver) {
+
+        // given
+        boxedContext.addResult(context);
+
+        // when
+        const nested = getResultVariable(boxedContext, variableResolver, context, 'nested');
+
+        // then
+        expect(nested).to.exist;
+        expect(nested.entries).not.to.exist;
+      }
+    ));
+
+
+    it('should provide entries of nested context result', inject(
+      function(boxedContext, variableResolver) {
+
+        // given
+        const nestedResultEntry = boxedContext.getResultEntry(nestedContext);
+
+        boxedContext.changeType(nestedResultEntry, 'dmn:Context');
+        boxedContext.updateName(
+          boxedContext.getEntries(boxedContext.getValue(nestedResultEntry))[0],
+          'deep'
+        );
+
+        boxedContext.addResult(context);
+
+        // when
+        const nested = getResultVariable(boxedContext, variableResolver, context, 'nested');
+
+        // then
+        expect(nested.entries.map(entry => entry.name)).to.eql([ 'deep' ]);
       }
     ));
 
@@ -920,6 +957,12 @@ describe('BoxedContextEditor', function() {
 
 function getVariableNames(variableResolver, element) {
   return variableResolver.getVariables(element).map(variable => variable.name);
+}
+
+function getResultVariable(boxedContext, variableResolver, context, name) {
+  const resultValue = boxedContext.getValue(boxedContext.getResultEntry(context));
+
+  return variableResolver.getVariables(resultValue).find(variable => variable.name === name);
 }
 
 function getRows(renderer, table = renderer.getContainer().querySelector('.boxed-context')) {

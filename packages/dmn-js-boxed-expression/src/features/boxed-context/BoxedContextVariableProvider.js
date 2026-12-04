@@ -74,11 +74,27 @@ function toVariable(entry) {
     variable.detail = typeRef;
   }
 
-  const value = entry.get('value');
+  const entries = getContextEntryVariables(entry.get('value'));
 
-  if (is(value, 'dmn:Context')) {
-    variable.entries = value.get('contextEntry').map(toVariable).filter(Boolean);
+  if (entries) {
+    variable.entries = entries;
   }
 
   return variable;
+}
+
+// a context with a result entry evaluates to its result
+function getContextEntryVariables(value) {
+  if (!is(value, 'dmn:Context')) {
+    return;
+  }
+
+  const entries = value.get('contextEntry');
+  const lastEntry = entries[entries.length - 1];
+
+  if (lastEntry && !lastEntry.get('variable')) {
+    return getContextEntryVariables(lastEntry.get('value'));
+  }
+
+  return entries.map(toVariable).filter(Boolean);
 }
