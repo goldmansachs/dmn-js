@@ -36,6 +36,8 @@ class _BoxedContextEditorComponent extends Component {
   }
 
   openResultMenu = event => {
+
+    // the row of the innermost entry handles the event
     if (event.defaultPrevented) {
       return;
     }
@@ -241,11 +243,9 @@ class _ContextEntry extends Component {
     });
   };
 
-  // opens from anywhere in the row, as the decision table context menu opens
-  // from any cell; keyboard users trigger it from within the expression editor
   openEntryMenu = event => {
 
-    // handled by the row of a nested context already
+    // the row of the innermost entry handles the event
     if (event.defaultPrevented) {
       return;
     }
@@ -283,9 +283,6 @@ class _ContextEntry extends Component {
 
   changeType = type => {
     this._boxedContext.changeType(this.props.entry, type);
-
-    // keeping the type of a new entry changes no element
-    this.forceUpdate();
   };
 
   render() {
